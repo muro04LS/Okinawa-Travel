@@ -958,7 +958,7 @@ x.pins.forEach(function(p){p.head.scale.setScalar(s);p.head.position.y=p.y0+1.4*
 var cp=document.createElement("button");cp.type="button";cp.className="m3cp";cp.setAttribute("aria-label","元の向きに戻す");cp.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l4.2 9.5H7.8z" fill="#ff453a"/><path d="M12 21.5L7.8 12h8.4z" fill="#fff" stroke="#8e8e93" stroke-width=".8"/></svg>';
 el.appendChild(cp);cp.addEventListener("pointerdown",function(e){e.stopPropagation()});cp.onclick=function(){rig.th=-.62;goal.th=-.62;fit(active)};
 function comp(){cp.style.transform="rotate("+rig.th.toFixed(3)+"rad)"}
-show(-1);Object.assign(rig,goal);anim=1;kick();
+show(-1);Object.assign(rig,goal);anim=1;kick();import("./m3x.js").then(function(m){m.default({THREE:THREE,scene:scene,camera:camera,renderer:renderer,sun:sun,groups:groups,pos:pos,rig:rig,el:el,PH:PH,kick:kick,vis:function(){return visible},act:function(){return active}})}).catch(function(e){console.warn("m3x.js",e)});
 return{show:show,pause:function(){visible=false;if(raf){cancelAnimationFrame(raf);raf=0}},resume:function(){visible=true;size();kick()},onPick:function(f){onPick=f}}}
 var PL={"那覇空港":[26.2105,127.6493],"宜野湾マリンパーク":[26.2684,127.7282],"海中道路":[26.3317,127.9292],"Feliz Villa":[26.6694,128.0151],"古宇利島":[26.7084,128.0177],"美ら海水族館":[26.6938,127.8784],"備瀬のフクギ並木":[26.7017,127.8845],"瀬底ビーチ":[26.6506,127.8647],"那覇ホテル":[26.2208,127.7106],"国際通り":[26.2152,127.6898],"首里城":[26.2178,127.7149],"牧志公設市場":[26.2145,127.6883]};
 var ROUTE=[["那覇空港","宜野湾マリンパーク","海中道路","Feliz Villa"],["Feliz Villa","古宇利島","美ら海水族館","備瀬のフクギ並木","Feliz Villa"],["Feliz Villa","瀬底ビーチ","那覇ホテル","国際通り"],["那覇ホテル","首里城","牧志公設市場","那覇空港"]];
